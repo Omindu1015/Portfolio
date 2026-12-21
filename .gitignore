@@ -10,6 +10,14 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.next
+out
+.vercel
+output
+tmp
+.playwright-cli
+*.tsbuildinfo
+next-env.d.ts
 *.local
 
 # Editor directories and files

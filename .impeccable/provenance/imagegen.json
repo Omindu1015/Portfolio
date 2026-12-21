@@ -1,0 +1,34 @@
+{
+  "generator": "OpenAI built-in imagegen",
+  "generatedOn": "2026-12-21",
+  "palette": ["#F4EFE6", "#121212", "#D4511B"],
+  "assets": [
+    {
+      "file": "public/images/myslt-concept.png",
+      "source": "/Users/omindu/.codex/generated_images/exec-87d4608b-5119-493f-85f6-d6d5c7c34ed8.png",
+      "prompt": "A coordinated 16:10 editorial conceptual visual for a telecom service analytics control surface, drawn like a field notebook for a builder. Paper, ink, and signal-orange only; abstract charts, service nodes, interface frames, coordinate marks, and hand-drawn annotations. No logos, no readable customer information, no invented numeric metrics, and no proprietary UI."
+    },
+    {
+      "file": "public/images/location-intelligence-concept.png",
+      "source": "/Users/omindu/.codex/generated_images/exec-599eda69-1005-4478-86ee-e5b388ef73dd.png",
+      "prompt": "A coordinated 16:10 editorial location-intelligence study of Sri Lanka, using map contours, plotted nodes, grid coordinates, GIS layers, and signal-orange suitability annotations. Paper, ink, and signal-orange only. No logos, no fabricated statistics, no readable private information, and no photorealism."
+    },
+    {
+      "file": "public/images/medipass-concept.png",
+      "source": "/Users/omindu/.codex/generated_images/exec-c22cc1b8-9cc0-4a82-80b0-0eba62bdd973.png",
+      "prompt": "A coordinated 16:10 editorial conceptual scene for a privacy-safe mobile health record and QR-controlled doctor access workflow. Abstract phone frames, record layers, access boundaries, and an unreadable QR-like marker. Paper, ink, and signal-orange only; no logos, fake data, readable health information, or real people."
+    },
+    {
+      "file": "public/images/ticket-booking-concept.png",
+      "source": "/Users/omindu/.codex/generated_images/exec-5e7ac78d-5a36-4131-9f05-5a25f1855104.png",
+      "prompt": "A coordinated 16:10 editorial ticket-booking workflow diagram: search, reserve, cancel, vendor access, and booking history expressed through abstract nodes, arrows, seat marks, and annotations. Paper, ink, and signal-orange only; no logos, fake metrics, readable personal information, or glossy UI."
+    },
+    {
+      "file": "public/images/omindu-vivandith-formal.png",
+      "source": "/Users/omindu/.codex/generated_images/01a29935-ffa0-7a13-8cd8-8f69ab7dc2c3/exec-34a9c7ca-cfbd-4e5a-95fd-8ad976085599.png",
+      "input": "User-supplied portrait attached in the conversation",
+      "prompt": "High-fidelity identity-preserving transfer of the supplied portrait for the portfolio. Preserve the same person, facial identity, expression, hairstyle, skin tone, black suit, white shirt, black tie, pose, hand placement, light stone wall, ceiling lights, natural color, portrait orientation, and surrounding negative space. No retouching, creative changes, added objects, text, logos, or watermark."
+    }
+  ],
+  "notes": "All four project illustrations are explicitly labeled as conceptual visuals in the interface. The portrait is an identity-preserving derivative of the user-supplied photograph. Raster prompt provenance is stored in this repository sidecar because no compatible PNG metadata embedding utility was available in the build environment."
+}
