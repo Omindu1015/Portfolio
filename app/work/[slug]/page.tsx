@@ -52,7 +52,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
           <span>{project.status} · {project.period}</span>
         </div>
         <header className="case-hero">
-          <div>
+          <div data-case-overview>
             <h1 data-hero="lead">{project.title}</h1>
           </div>
           <p data-hero="support">{project.summary}</p>
@@ -75,11 +75,11 @@ export default async function WorkPage({ params }: WorkPageProps) {
         </figure>
 
         <section className="case-overview" aria-label="Case study overview">
-          <div>
+          <div data-case-overview>
             <span>Context</span>
             <p>{project.context}</p>
           </div>
-          <div>
+          <div data-case-overview>
             <span>Contribution</span>
             <p>{project.contribution}</p>
           </div>
@@ -90,7 +90,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
         </section>
 
         <section className="case-detail" aria-label="Case study details">
-          <div className="case-stack">
+          <div className="case-stack" data-reveal>
             <h2>System notes</h2>
             <ul className="tag-list">
               {project.stack.map((item) => (
@@ -106,7 +106,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
           </div>
           <ol>
             {project.detail.map((item, index) => (
-              <li key={item.title}>
+              <li key={item.title} data-case-detail>
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 <div>
                   <h3>{item.title}</h3>
@@ -118,11 +118,11 @@ export default async function WorkPage({ params }: WorkPageProps) {
         </section>
 
         <section className="case-close" aria-labelledby="case-close-title">
-          <h2 id="case-close-title">Want to discuss the work?</h2>
-          <div>
-            <a className="button button--primary" href={siteLinks.email}>
-              Email Omindu <ArrowIcon direction="up-right" />
-            </a>
+          <h2 id="case-close-title" data-reveal>Want to discuss the work?</h2>
+          <div data-reveal>
+            <Link className="button button--primary" href="/contact/">
+              Contact Omindu <ArrowIcon direction="up-right" />
+            </Link>
             <a className="text-link" href={siteLinks.cv}>
               Open CV <ArrowIcon direction="up-right" />
             </a>

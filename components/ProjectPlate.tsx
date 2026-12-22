@@ -13,14 +13,18 @@ export function ProjectPlate({
   const dark = project.slug === "location-intelligence";
 
   return (
-    <article className={`project-plate${dark ? " project-plate--dark" : ""}`}>
-      <div className="project-meta">
+    <article
+      className={`project-plate${dark ? " project-plate--dark" : ""}`}
+      id={`project-${project.slug}`}
+      data-project-plate
+    >
+      <div className="project-meta" data-project-meta>
         <span>Selected work / {String(index + 1).padStart(2, "0")}</span>
         <span>{project.status}</span>
         <span>{project.period}</span>
       </div>
       <div className="project-grid">
-        <div className="project-copy">
+        <div className="project-copy" data-project-copy>
           <h3>{project.title}</h3>
           <p className="project-summary">{project.summary}</p>
           <dl className="project-notes">
@@ -42,7 +46,7 @@ export function ProjectPlate({
             Read case study <ArrowIcon />
           </Link>
         </div>
-        <figure>
+        <figure data-project-figure>
           <div className="project-media" data-parallax>
             <Image
               src={project.image}

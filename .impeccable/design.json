@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T21:56:43+05:30",
+  "generatedAt": "2026-12-22T00:00:00+05:30",
   "title": "Design System: Omindu Vivandith Portfolio",
   "extensions": {
     "colorMeta": {
@@ -20,7 +20,10 @@
       { "name": "hero-lead", "value": "600ms power3.out from y:24", "purpose": "Lead entrance." },
       { "name": "hero-support", "value": "520ms power3.out from y:14; 80ms stagger", "purpose": "Supporting entrance sequence." },
       { "name": "route-draw", "value": "1050ms power2.out", "purpose": "Draw the normalized signal route." },
-      { "name": "media-parallax", "value": "yPercent -3 to 3; scale 1.04; scrub 0.45", "purpose": "Project and case-study media depth." }
+      { "name": "media-parallax", "value": "yPercent -3 to 3; scale 1.04; scrub 0.45", "purpose": "Project and case-study media depth." },
+      { "name": "project-reveal", "value": "300–640ms overlapping metadata, copy, and figure", "purpose": "Make each evidence plate arrive as one scroll-triggered gesture." },
+      { "name": "timeline-progress", "value": "scrub 0.45 desktop; 700ms one-shot mobile", "purpose": "Connect the experience sequence to reading progress." },
+      { "name": "hover-feedback", "value": "180–200ms transform and field inversion", "purpose": "Immediate project-tab, media, button, and link response." }
     ],
     "breakpoints": [
       { "name": "layout-stack", "value": "900px" },
@@ -30,7 +33,7 @@
     "accessibility": {
       "focus": "3px solid #d4511b with 4px offset",
       "skipLink": true,
-      "reducedMotion": "Disable smooth scrolling and effective CSS motion; clear GSAP entrance, route, and parallax properties.",
+      "reducedMotion": "Disable smooth scrolling and effective CSS motion; clear all GSAP entrance, route, node, timeline, contact, and parallax properties.",
       "decorativeGraphics": "Field map and route ornaments are aria-hidden."
     },
     "imagery": {
@@ -41,6 +44,14 @@
     }
   },
   "components": [
+    {
+      "name": "Project Index Tab",
+      "kind": "navigation",
+      "refersTo": "project-tab",
+      "description": "Ruled direct-navigation cell for one selected project; not a replacement for the full evidence plate.",
+      "html": "<a class=\"ds-project-tab\" href=\"#project-slug\"><span>01</span><strong>Project title</strong><span>STATUS ↓</span></a>",
+      "css": ".ds-project-tab{min-height:10rem;padding:1.1rem;border:1px solid #121212;display:flex;flex-direction:column;justify-content:space-between;background:#f4efe6;color:#121212;text-decoration:none;transition:color 200ms cubic-bezier(.16,1,.3,1),background-color 200ms cubic-bezier(.16,1,.3,1),transform 200ms cubic-bezier(.16,1,.3,1)}.ds-project-tab:hover{color:#f4efe6;background:#121212;transform:translateY(-4px)}.ds-project-tab:focus-visible{outline:3px solid #d4511b;outline-offset:4px}"
+    },
     {
       "name": "Primary Button",
       "kind": "button",

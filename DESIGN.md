@@ -120,7 +120,7 @@ The palette is strictly paper, ink, and signal orange; hierarchy comes from fiel
 
 The page uses fluid outer gutters (`clamp(1.25rem, 4vw, 4.5rem)`) and large vertical section intervals (`clamp(5rem, 10vw, 10rem)`). Rules are structural: a one-pixel ink line on paper and a one-pixel paper line on ink. Wide sections use asymmetric two-column grids so copy and artifacts do not read as interchangeable cards; case overviews use three equal evidence columns.
 
-At 900px, project plates, profile content, case details, and contact content collapse to one column. At 767px, section spacing becomes 5rem; the hero map widens and shifts left, rails and overview grids stack, project metadata wraps, the timeline axis turns horizontal, and the footer reduces to two columns. At 430px, secondary header navigation is removed, action groups stack to full width, and timeline entries become single-column. Touch actions retain a minimum height of 3.25rem where the button pattern is used.
+At 900px, project plates, profile content, case details, contact content, and the message form collapse to one column. At 767px, section spacing becomes 5rem; the hero map widens and shifts left, rails and overview grids stack, project metadata wraps, the timeline axis turns horizontal, form labels stack above their controls, and the footer reduces to two columns. At 430px, secondary header navigation and the CV shortcut are removed while Contact remains available, action groups stack to full width, and timeline entries become single-column. Touch actions retain a minimum height of 3.25rem where the button pattern is used.
 
 ## Elevation & Depth
 
@@ -136,11 +136,15 @@ The primary form language is square and ruled: buttons, plates, tags, images, ca
 
 ### Site Header and Utility Rails
 
-The header is a 4.5rem paper rail with a bottom rule, bold monospaced wordmark, and compact uppercase navigation. Hero, project, case, and footer rails distribute location, status, period, and links in measured columns. Navigation links shift to signal orange on fine-pointer hover over 180ms.
+The header is a 4.5rem paper rail with a bottom rule, bold monospaced wordmark, and compact uppercase navigation. Its bordered `Projects 04` tab is the primary work shortcut. A second four-cell project index sits between the work introduction and evidence plates, providing direct anchors without turning the full project narratives into generic cards. Hero, project, case, and footer rails distribute location, status, period, and links in measured columns. Navigation links respond over 180–200ms.
 
 ### Buttons and Text Links
 
 Buttons are square, uppercase utility controls with a one-pixel current-color border, a 3.25rem minimum height, and `0.8rem 1.15rem` padding. Primary buttons invert ink and paper, line buttons use translucent paper, and paper buttons sit on dark fields. Fine-pointer hover lifts a button or text link by 2px and changes its field or rule color over 180ms using the shared ease-out curve; this is the shipped feedback within the 160–220ms interaction band. Focus uses a 3px signal-orange outline with a 4px offset. Text links use a bottom rule instead of a filled plate.
+
+### Contact Page and Message Form
+
+The dedicated contact route opens with an ink field and a large editorial invitation, then moves into a paper form arranged as a ruled message ledger. Verified email and phone details remain visible before the form. Inputs are square, use explicit labels and native validation, and retain the global signal-orange focus treatment. The static form is declared for Netlify Forms, includes a hidden honeypot field, and redirects successful submissions to a dedicated acknowledgement route.
 
 ### Field Map
 
@@ -148,7 +152,7 @@ The hero’s full-field SVG is decorative and `aria-hidden`. Ink contour paths s
 
 ### Project Plates and Case Studies
 
-Project plates are full-width ruled articles, not cards. Each combines a three-part metadata rail, an asymmetric copy/media grid, context and contribution rows, bordered stack tags, a disclosed conceptual visual, and a direct case-study link. The location-intelligence plate is intentionally inverted to an ink field. Case studies repeat the same evidence grammar with a large lead title, 16:10 hero figure, three-part overview, numbered detail rows, and a signal-orange closing field.
+Project plates are full-width ruled articles, not cards. Each combines a three-part metadata rail, an asymmetric copy/media grid, context and contribution rows, bordered stack tags, a disclosed conceptual visual, and a direct case-study link. The location-intelligence plate is intentionally inverted to an ink field. Case studies repeat the same evidence grammar with a large lead title, 16:10 hero figure, three-part overview, numbered detail rows, and a signal-orange closing field. System-note stack labels are centered inside a balanced two-column ledger, with an odd final label spanning the full row.
 
 ### Imagery and Disclosure
 
@@ -156,9 +160,11 @@ Project illustrations are editorial conceptual visuals constrained to the palett
 
 ### Motion Shell
 
-Motion runs only when `prefers-reduced-motion: no-preference`. The lead hero element enters first over 600ms from 24px below; supporting elements enter over 520ms from 14px below with an 80ms stagger, beginning 80ms into the sequence. The signal route draws from a normalized dashed path over 1.05s. Project and case imagery moves from -3% to 3% vertically with a fixed 1.04 scale and a scrubbed 0.45 scroll response.
+Motion runs only when `prefers-reduced-motion: no-preference`. The lead hero element enters first over 600ms from 24px below; supporting elements enter over 520ms from 14px below with an 80ms stagger, beginning 80ms into the sequence. The signal route draws from a normalized dashed path over 1.05s while nodes and crosshairs resolve around it. The project index enters as one container. On desktop each project metadata rail, copy block, and figure overlap as a single 640ms-or-shorter gesture; on mobile each block reveals when it reaches the viewport. Project and case imagery moves from -3% to 3% vertically with a fixed 1.04 scale and a scrubbed 0.45 scroll response.
 
-Animation is scoped to the mounted shell. Completed entrances clear transform, opacity, and visibility so static layout remains authoritative; unmounts and media-query changes revert GSAP contexts, and CSS hover transitions reverse from their current interpolated state when interrupted. Reduced motion clears all hero, route, and parallax properties, disables smooth scrolling, reduces CSS animation and transition duration to 0.01ms, removes image transforms, and removes `will-change`.
+Timeline entries reveal individually as reading reaches them, while the axis grows with scroll on desktop and draws once horizontally on mobile. Profile media leads its copy by 120ms, contact copy leads its actions by 120ms, case-study evidence rows reveal once, and the contact route rotates subtly with scroll. Project tabs and media plates use 200ms transform feedback; buttons and links retain 180ms feedback.
+
+Animation is scoped to the mounted shell. Completed entrances clear transform, opacity, and visibility so static layout remains authoritative; unmounts and media-query changes revert GSAP contexts, and CSS hover transitions reverse from their current interpolated state when interrupted. Reduced motion clears every entrance, route, node, timeline, contact, and parallax property; disables smooth scrolling; reduces CSS animation and transition duration to 0.01ms; removes image transforms; and removes `will-change`.
 
 ## Do's and Don'ts
 

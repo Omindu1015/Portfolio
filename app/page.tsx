@@ -1,8 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { FieldMap } from "@/components/FieldMap";
 import { MotionShell } from "@/components/MotionShell";
 import { ProjectPlate } from "@/components/ProjectPlate";
+import { ProjectTabs } from "@/components/ProjectTabs";
 import { SiteHeader } from "@/components/SiteHeader";
 import { projects, siteLinks } from "@/lib/content";
 
@@ -62,10 +64,10 @@ export default function HomePage() {
         </section>
 
         <section className="work-intro" id="selected-work" aria-labelledby="work-title">
-          <div className="margin-note" aria-hidden="true">
+          <div className="margin-note" aria-hidden="true" data-reveal>
             Systems / research / applications
           </div>
-          <div>
+          <div data-reveal>
             <h2 id="work-title">Four systems, examined as working evidence.</h2>
             <p>
               Production delivery, ongoing research, mobile healthcare, and a complete
@@ -75,6 +77,8 @@ export default function HomePage() {
           </div>
         </section>
 
+        <ProjectTabs projects={projects} />
+
         <section className="projects" aria-label="Selected projects">
           {projects.map((project, index) => (
             <ProjectPlate key={project.slug} project={project} index={index} />
@@ -82,7 +86,7 @@ export default function HomePage() {
         </section>
 
         <section className="experience" id="experience" aria-labelledby="experience-title">
-          <div className="experience-heading">
+          <div className="experience-heading" data-reveal>
             <h2 id="experience-title">One year inside production systems.</h2>
             <p>
               Sri Lanka Telecom · Full Stack Developer Intern · Colombo
@@ -90,41 +94,42 @@ export default function HomePage() {
           </div>
           <div className="timeline">
             <div className="timeline-axis" aria-hidden="true">
+              <i className="timeline-progress" data-timeline-line />
               <span>JUL 2025</span>
               <span>JUL 2026</span>
             </div>
             <ol>
-              <li>
+              <li data-timeline-item>
                 <span>Build</span>
                 <p>
                   Developed full-stack features with React, Node.js, Express, and MongoDB.
                 </p>
               </li>
-              <li>
+              <li data-timeline-item>
                 <span>Connect</span>
                 <p>
                   Designed and integrated REST APIs for frontend and backend communication.
                 </p>
               </li>
-              <li>
+              <li data-timeline-item>
                 <span>Validate</span>
                 <p>
                   Used Postman for API testing, response validation, and application debugging.
                 </p>
               </li>
-              <li>
+              <li data-timeline-item>
                 <span>Ship</span>
                 <p>
                   Contributed to MySLT Dashboard and the Digital Queue Platform in Agile cycles.
                 </p>
               </li>
-              <li>
+              <li data-timeline-item>
                 <span>Extend</span>
                 <p>
                   Developed a Python and PyQt desktop queue-management system for BOC.
                 </p>
               </li>
-              <li>
+              <li data-timeline-item>
                 <span>Collaborate</span>
                 <p>
                   Worked with developers and QA using Git and GitHub for version control.
@@ -135,7 +140,7 @@ export default function HomePage() {
         </section>
 
         <section className="profile" aria-labelledby="profile-title">
-          <figure className="portrait-figure">
+          <figure className="portrait-figure" data-profile-media>
             <Image
               src="/images/omindu-vivandith-formal.png"
               alt="Omindu Vivandith wearing a black suit and tie against a light stone wall"
@@ -146,7 +151,7 @@ export default function HomePage() {
             />
             <figcaption>Omindu Vivandith · Colombo</figcaption>
           </figure>
-          <div className="profile-copy">
+          <div className="profile-copy" data-profile-copy>
             <h2 id="profile-title">A builder working across the stack.</h2>
             <p>
               I build web and mobile applications, connect interfaces to backend services,
@@ -185,21 +190,23 @@ export default function HomePage() {
         </section>
 
         <section className="contact" id="contact" aria-labelledby="contact-title">
-          <div className="contact-route" aria-hidden="true">
+          <div className="contact-route" aria-hidden="true" data-contact-route>
             <span />
             <span />
             <span />
           </div>
-          <div>
+          <div data-contact-lead>
             <h2 id="contact-title">Have a useful system to build?</h2>
             <p>
               I’m available for full-stack opportunities and conversations with engineering teams.
             </p>
           </div>
-          <div className="contact-actions">
-            <a className="button button--paper" href={siteLinks.email}>
-              Email Omindu <ArrowIcon direction="up-right" />
-            </a>
+          <div className="contact-actions" data-contact-actions>
+            <Link className="button button--paper" href="/contact/">
+              Open contact page <ArrowIcon direction="up-right" />
+            </Link>
+            <a href={siteLinks.phone}>{siteLinks.phoneLabel}</a>
+            <a href={siteLinks.email}>{siteLinks.emailLabel}</a>
             <a href={siteLinks.linkedIn} target="_blank" rel="noreferrer">
               LinkedIn
             </a>

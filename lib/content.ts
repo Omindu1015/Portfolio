@@ -1,6 +1,8 @@
 export const siteLinks = {
   email: "mailto:ominduviva840@gmail.com",
   emailLabel: "ominduviva840@gmail.com",
+  phone: "tel:+94778784516",
+  phoneLabel: "+94 77 87 84 516",
   github: "https://github.com/Omindu1015",
   linkedIn: "https://www.linkedin.com/in/omindu-vivandith-56b63b2b5/",
   cv: "/files/omindu-vivandith-cv.pdf",
