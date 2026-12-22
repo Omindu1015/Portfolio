@@ -78,6 +78,12 @@ export default function ContactPage() {
             data-reveal
           >
             <input type="hidden" name="form-name" value="contact" />
+            <input
+              type="hidden"
+              name="subject"
+              value="New portfolio message from %{formName}"
+              data-remove-prefix
+            />
             <p className="form-honeypot" hidden>
               <label>
                 Do not fill this out if you are human
@@ -107,7 +113,7 @@ export default function ContactPage() {
 
             <div className="form-row">
               <label htmlFor="subject">Subject *</label>
-              <input id="subject" name="subject" type="text" required />
+              <input id="subject" name="topic" type="text" required />
             </div>
 
             <div className="form-row form-row--message">
